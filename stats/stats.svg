@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">Aaron Liao's GitHub Stats, Rank: A-</title>
-        <desc id="descId">Total Stars Earned: 33, Total Commits  (last year) : 2475, Total Issues: 164, Contributed to (last year): 16</desc>
+        <desc id="descId">Total Stars Earned: 33, Total Commits  (last year) : 2472, Total Issues: 164, Contributed to (last year): 16</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 65.5439521026626;
+        stroke-dashoffset: 65.48949954313622;
       }
     }
   
