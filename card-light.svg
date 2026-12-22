@@ -645,7 +645,7 @@
 <g clip-path="url(#statsClip)">
 <svg x="967.36" y="682.2746268656716" width="236.37134328358206" height="75.72537313432835" viewBox="0 0 437.0 140.0" preserveAspectRatio="xMidYMid meet">
         <title id="titleId">Aaron Liao's GitHub Stats, Rank: A-</title>
-        <desc id="descId">Total Stars Earned: 33, Total Commits  (last year) : 2831, Total Issues: 165, Contributed to (last year): 16</desc>
+        <desc id="descId">Total Stars Earned: 33, Total Commits  (last year) : 2819, Total Issues: 164, Contributed to (last year): 15</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -705,7 +705,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 64.11941722323529;
+        stroke-dashoffset: 64.02049940619666;
       }
     }
   
@@ -820,7 +820,7 @@
         x="219.01"
         y="12.5"
         data-testid="issues"
-      >165</text>
+      >164</text>
     </g>
   </g><g transform="translate(0, 75)">
     <g class="stagger" style="animation-delay: 1600ms" transform="translate(25, 0)">
@@ -835,7 +835,7 @@
         x="219.01"
         y="12.5"
         data-testid="contribs"
-      >16</text>
+      >15</text>
     </g>
   </g>
     </svg>
