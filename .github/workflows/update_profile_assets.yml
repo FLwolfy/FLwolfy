@@ -507,6 +507,31 @@ jobs:
             print(f"Failed to refresh emoji cache: {e}. Kept previous cache.")
           PY
 
+      - name: Refresh profile views
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from urllib.parse import urlencode
+          from urllib.request import urlopen
+
+          includes = json.loads(Path("config.json").read_text(encoding="utf-8"))["includes"]
+          cache = Path(includes["profile_views_file"])
+          metadata = json.loads(Path(includes["metadata_file"]).read_text(encoding="utf-8"))
+          query = urlencode({"url": f"https://github.com/{metadata['username']}"})
+          try:
+              with urlopen(f"https://hitscounter.dev/api/history?{query}", timeout=10) as response:
+                  data = json.load(response)
+              total = data.get("total_hits") if isinstance(data, dict) else None
+              if type(total) is not int or total < 0:
+                  raise ValueError("Invalid total_hits")
+          except (OSError, ValueError) as exc:
+              print(f"Could not refresh profile views; keeping cache: {exc}")
+          else:
+              cache.write_text(json.dumps({"total_hits": total}, indent=2) + "\n", encoding="utf-8")
+              print(f"Profile views: {total}")
+          PY
+
       - name: Generate profile cards
         run: python generate_card.py
 
@@ -519,6 +544,6 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add quote/quotes.txt quote/history.txt stats/github_stats.json stats/loc_cache.json stats/stats.svg stats/top-langs.svg status/status.md status/github_emojis_cache.json card-dark.svg card-light.svg
+          git add quote/quotes.txt quote/history.txt stats/github_stats.json stats/loc_cache.json stats/profile_views.json stats/stats.svg stats/top-langs.svg status/status.md status/github_emojis_cache.json card-dark.svg card-light.svg
           git commit -m "chore: auto refresh profile assets [skip ci]"
           git push

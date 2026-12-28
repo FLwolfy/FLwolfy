@@ -1,19 +1,19 @@
 [--about-markup-header]aaron@flwolfy [--about-markup-header]----------------------------------------------------------
-[--about-markup-dim]. [--about-markup-label]Skills[--about-markup-value]: [--about-markup-dim]................. [--about-markup-value]C#, C++, Python, Java, JavaScript, Git
-[--about-markup-dim]. [--about-markup-label]Focus[--about-markup-value]: [--about-markup-dim].................. [--about-markup-value]Game Programming, Engine Architecture
-[--about-markup-dim]. [--about-markup-label]Interest[--about-markup-value]: [--about-markup-dim]............... [--about-markup-value]Rendering, Tooling, System Design
+[--about-markup-dim]. [--about-markup-label]Skills: [--about-markup-dim]................. [--about-markup-value]C#, C++, Python, Java, JavaScript, Git
+[--about-markup-dim]. [--about-markup-label]Focus: [--about-markup-dim].................. [--about-markup-value]Game Programming, Engine Architecture
+[--about-markup-dim]. [--about-markup-label]Interest: [--about-markup-dim]............... [--about-markup-value]Rendering, Tooling, System Design
 
-[--about-markup-dim]. [--about-markup-label]Languages[--about-markup-value]: [--about-markup-dim].............. [--about-markup-value]Mandarin, English
-[--about-markup-dim]. [--about-markup-label]Hobbies[--about-markup-value]: [--about-markup-dim]................ [--about-markup-value]Football, Anime, Games, Modding, Coding
+[--about-markup-dim]. [--about-markup-label]Languages: [--about-markup-dim].............. [--about-markup-value]Mandarin, English
+[--about-markup-dim]. [--about-markup-label]Hobbies: [--about-markup-dim]................ [--about-markup-value]Football, Anime, Games, Modding, Coding
 
 [--about-markup-header]- Contact [--about-markup-header]---------------------------------------------------------------
-[--about-markup-dim]. [--about-markup-label]Blog[--about-markup-value]: [--about-markup-dim]................... [--about-markup-value][flwolfy.github.io](https://flwolfy.github.io)
-[--about-markup-dim]. [--about-markup-label]Email[--about-markup-value]: [--about-markup-dim].................. [--about-markup-value][hsuankailiao@gmail.com](mailto:hsuankailiao@gmail.com)
-[--about-markup-dim]. [--about-markup-label]Discord[--about-markup-value]: [--about-markup-dim]................ [--about-markup-value][discord.com/users/1006448723326410782](https://discord.com/users/1006448723326410782)
-[--about-markup-dim]. [--about-markup-label]X[--about-markup-value]: [--about-markup-dim]...................... [--about-markup-value][x.com/fl_wolfy](https://x.com/fl_wolfy)
+[--about-markup-dim]. [--about-markup-label]Blog: [--about-markup-dim]................... [--about-markup-value][flwolfy.github.io](https://flwolfy.github.io)
+[--about-markup-dim]. [--about-markup-label]Email: [--about-markup-dim].................. [--about-markup-value][hsuankailiao@gmail.com](mailto:hsuankailiao@gmail.com)
+[--about-markup-dim]. [--about-markup-label]Discord: [--about-markup-dim]................ [--about-markup-value][discord.com/users/1006448723326410782](https://discord.com/users/1006448723326410782)
+[--about-markup-dim]. [--about-markup-label]X: [--about-markup-dim]...................... [--about-markup-value][x.com/fl_wolfy](https://x.com/fl_wolfy)
 
 [--about-markup-header]- GitHub Stats [--about-markup-header]----------------------------------------------------------
-[--about-markup-dim]. [--about-markup-label]Repos[--about-markup-value]: [--about-markup-dim].................. [--about-markup-value]{{github_stats.repos}}
-[--about-markup-dim]. [--about-markup-label]Commits[--about-markup-value]: [--about-markup-dim]................ [--about-markup-value]{{github_stats.commits}}
-[--about-markup-dim]. [--about-markup-label]Stars Earned[--about-markup-value]: [--about-markup-dim]........... [--about-markup-value]{{github_stats.stars_earned}}
-[--about-markup-dim]. [--about-markup-label]Lines of Code[--about-markup-value]: [--about-markup-dim].......... [--about-markup-value]{{github_stats.loc_added}}+ / {{github_stats.loc_deleted}}-
+[--about-markup-dim]. [--about-markup-label]Repos: [--about-markup-dim].................. [--about-markup-value]{{github_stats.repos}}
+[--about-markup-dim]. [--about-markup-label]Commits: [--about-markup-dim]................ [--about-markup-value]{{github_stats.commits}}
+[--about-markup-dim]. [--about-markup-label]Stars Earned: [--about-markup-dim]........... [--about-markup-value]{{github_stats.stars_earned}}
+[--about-markup-dim]. [--about-markup-label]Lines of Code: [--about-markup-dim].......... [--about-markup-value]{{github_stats.loc_added}}+ / {{github_stats.loc_deleted}}-

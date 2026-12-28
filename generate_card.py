@@ -345,7 +345,13 @@ metadata = load_config(BASE_DIR / metadata_file)
 name = metadata["name"]
 username = metadata["username"]
 email = metadata["email"]
-tagline = metadata["tagline"]
+profile_views_file = includes.get("profile_views_file", "stats/profile_views.json")
+try:
+    profile_views_cache = load_json_optional(BASE_DIR / profile_views_file)
+except (OSError, ValueError):
+    profile_views_cache = {}
+profile_views = profile_views_cache.get("total_hits") if isinstance(profile_views_cache, dict) else None
+profile_views_text = f"{profile_views:,}" if type(profile_views) is int and profile_views >= 0 else "—"
 
 W, H = 1400, 860
 
@@ -404,8 +410,6 @@ STATUS_HEADER_BUBBLE_BG = color_token("status_window.header_bubble_background")
 STATUS_HEADER_BUBBLE_STROKE = color_token("status_window.header_bubble_stroke")
 STATUS_HEADER_BUBBLE_TEXT = color_token("status_window.header_bubble_text")
 STATUS_HEADER_TITLE_TEXT = color_token("status_window.header_title_text")
-STATUS_CLOSE_STROKE = color_token("status_window.close_button_stroke")
-STATUS_CLOSE_TEXT = color_token("status_window.close_button_text")
 STATUS_MARKDOWN_TEXT = color_token("status_window.markdown_text")
 STATUS_MARKDOWN_ERROR = color_token("status_window.markdown_error_text")
 ABOUT_DEFAULT_TEXT = color_token("about_markup.default_text")
@@ -532,12 +536,12 @@ def draw_about_lines(
     y = first_baseline_y
     for line in lines:
         segs = parse_about_segments(line)
-        x_cursor = x
+        cells = 0
         for seg_text, seg_fill, seg_opacity, seg_href in segs:
             if not seg_text:
                 continue
-            seg_x = x_cursor
-            x_cursor += text_cells(seg_text) * char_px
+            seg_x = x + cells * char_px
+            cells += text_cells(seg_text)
             leader = re.fullmatch(r"(\.{3,}) *", seg_text) if not seg_href else None
             if leader:
                 radius = size * 0.065
@@ -1109,11 +1113,11 @@ quotes_tab_y = quotes_y + 6.0
 quotes_title_y = quotes_y + 20.0
 quotes_utf_y = quotes_y + 20.0
 quotes_utf_text = "UTF-8"
-quotes_close_r = 6.0
+window_dot_r = 5.5
 quotes_close_x = quotes_x + quotes_w - 12.0
 quotes_close_y = quotes_utf_y - 4.5
 quotes_update_gap = 14.0
-quotes_utf_x = (quotes_close_x - quotes_close_r) - quotes_update_gap
+quotes_utf_x = (quotes_close_x - window_dot_r) - quotes_update_gap
 quotes_update_time_w_est = len(quotes_update_time) * 11 * 0.58
 quotes_update_time_x = quotes_utf_x - (len(quotes_utf_text) * 11 * 0.58) - quotes_update_gap - quotes_update_time_w_est
 
@@ -1516,12 +1520,7 @@ parts.append(
     f'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">{quotes_utf_text}</text>'
 )
 parts.append(
-    f'<circle cx="{quotes_close_x}" cy="{quotes_close_y}" r="{quotes_close_r}" '
-    f'fill="none" stroke="{QUOTES_STATUS_TEXT}" stroke-opacity="0.9" stroke-width="1"/>'
-)
-parts.append(
-    f'<text x="{quotes_close_x}" y="{quotes_close_y + 3.4}" font-size="10" fill="{QUOTES_STATUS_TEXT}" text-anchor="middle" '
-    f'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">x</text>'
+    f'<circle cx="{quotes_close_x}" cy="{quotes_close_y}" r="{window_dot_r}" fill="{CODE_TRAFFIC_1}"/>'
 )
 parts.append(
     f'<rect x="{quotes_x}" y="{quotes_y + quotes_header_h}" width="{quotes_gutter_w}" '
@@ -1607,12 +1606,7 @@ status_window_parts.append(
     f'font-family="Inter, Arial, sans-serif" font-weight="700">Status.md</text>'
 )
 status_window_parts.append(
-    f'<circle cx="{status_x + status_w - 16}" cy="{status_y + 15}" r="5.4" '
-    f'fill="none" stroke="{STATUS_CLOSE_STROKE}" stroke-opacity="0.95" stroke-width="1"/>'
-)
-status_window_parts.append(
-    f'<text x="{status_x + status_w - 16}" y="{status_y + 18}" font-size="10" fill="{STATUS_CLOSE_TEXT}" text-anchor="middle" '
-    f'font-family="Inter, Arial, sans-serif" font-weight="700">-</text>'
+    f'<circle cx="{status_x + status_w - 16}" cy="{status_y + 15}" r="{window_dot_r}" fill="{CODE_TRAFFIC_1}"/>'
 )
 
 status_render_parts: list[str] = ['<g clip-path="url(#statusClip)">']
@@ -1660,13 +1654,13 @@ parts.append(
     f'rx="14" fill="{CODE_HEADER}"/>'
 )
 parts.append(
-    f'<circle cx="{left_x + 18}" cy="{left_y + 18}" r="4.5" fill="{CODE_TRAFFIC_1}"/>'
+    f'<circle cx="{left_x + 18}" cy="{left_y + 18}" r="{window_dot_r}" fill="{CODE_TRAFFIC_1}"/>'
 )
 parts.append(
-    f'<circle cx="{left_x + 34}" cy="{left_y + 18}" r="4.5" fill="{CODE_TRAFFIC_2}"/>'
+    f'<circle cx="{left_x + 34}" cy="{left_y + 18}" r="{window_dot_r}" fill="{CODE_TRAFFIC_2}"/>'
 )
 parts.append(
-    f'<circle cx="{left_x + 50}" cy="{left_y + 18}" r="4.5" fill="{CODE_TRAFFIC_3}"/>'
+    f'<circle cx="{left_x + 50}" cy="{left_y + 18}" r="{window_dot_r}" fill="{CODE_TRAFFIC_3}"/>'
 )
 parts.append(
     f'<text x="{left_x + 72}" y="{left_y + 23}" font-size="14" fill="{CODE_MUTED}" '
@@ -1756,7 +1750,20 @@ parts.append(
     f'<g opacity="0">'
     f'<animate attributeName="opacity" begin="{intro_misc_begin:.2f}s" dur="0.42s" values="0;1" fill="freeze"/>'
 )
-parts.append('<g clip-path="url(#statsClip)">')
+parts.append('<g id="statsCards" clip-path="url(#statsClip)">')
+stats_bg = color_token_optional("stats_card.background", "")
+if stats_bg:
+    stats_border = color_token("stats_card.border")
+    stats_text = color_token("stats_card.text")
+    stats_accent = color_token("stats_card.accent")
+    parts.append(
+        f'<style>'
+        f'#statsCards [data-testid="card-bg"] {{ fill: {stats_bg}; stroke: {stats_border}; }}'
+        f'#statsCards .header, #statsCards .stat, #statsCards .rank-text, #statsCards .lang-name {{ fill: {stats_text}; }}'
+        f'#statsCards .icon {{ fill: {stats_accent}; }}'
+        f'#statsCards .rank-circle, #statsCards .rank-circle-rim {{ stroke: {stats_accent}; }}'
+        f'</style>'
+    )
 parts.append(
     f'<svg x="{stats_x1}" y="{stats_y}" width="{stats_box_w1}" height="{stats_box_h}" '
     f'viewBox="0 0 {stats_vb_w} {stats_vb_h}" preserveAspectRatio="xMidYMid meet">{stats_inner}</svg>'
@@ -1789,7 +1796,7 @@ parts.append(
 
 parts.append(
     f'<text x="{card_x + card_w - info_pad_x}" y="{info_text_y}" font-size="18" fill="{MUTED}" '
-    f'font-family="Inter, Arial, sans-serif" text-anchor="end">{esc(tagline)}</text>'
+    f'font-family="Inter, Arial, sans-serif" text-anchor="end">Profile Views · {profile_views_text}</text>'
 )
 
 parts.append(

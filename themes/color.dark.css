@@ -16,9 +16,9 @@
   --code-window-header-background: #161b22;
   --code-window-text-primary: #c9d1d9;
   --code-window-text-muted: #7d8590;
-  --code-window-traffic-dot-1: #ff6b6b;
-  --code-window-traffic-dot-2: #e5bb8a;
-  --code-window-traffic-dot-3: #8cc8ff;
+  --code-window-traffic-dot-1: #ff5f56;
+  --code-window-traffic-dot-2: #ffbd2e;
+  --code-window-traffic-dot-3: #27c93f;
   --code-window-terminal-background: #0b1016;
   --code-window-terminal-border: #34404b;
   --code-window-terminal-prompt: #9fd8ff;
@@ -47,8 +47,6 @@
   --status-window-header-bubble-stroke: #8cc8ff;
   --status-window-header-bubble-text: #dbe2ea;
   --status-window-header-title-text: #d9dee5;
-  --status-window-close-button-stroke: #c5cdd8;
-  --status-window-close-button-text: #c5cdd8;
   --status-window-markdown-text: #dbe2ea;
   --status-window-markdown-error-text: #c47f7f;
 

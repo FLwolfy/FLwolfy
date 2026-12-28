@@ -6,6 +6,7 @@
     "stats_svg_file": "stats/stats.svg",
     "top_langs_svg_file": "stats/top-langs.svg",
     "github_stats_json_file": "stats/github_stats.json",
+    "profile_views_file": "stats/profile_views.json",
     "quotes_file": "quote/quotes.txt",
     "status_file": "status/status.md",
     "loc_cache_file": "stats/loc_cache.json",

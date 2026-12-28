@@ -18,8 +18,8 @@
   --code-window-text-primary: #1f2937;
   --code-window-text-muted: #6b7280;
   --code-window-traffic-dot-1: #ff5f56;
-  --code-window-traffic-dot-2: #f7c28a;
-  --code-window-traffic-dot-3: #f3b179;
+  --code-window-traffic-dot-2: #ffbd2e;
+  --code-window-traffic-dot-3: #27c93f;
   --code-window-terminal-background: #eef3f8;
   --code-window-terminal-border: #ccd6e4;
   --code-window-terminal-prompt: #d97745;
@@ -48,8 +48,6 @@
   --status-window-header-bubble-stroke: #eca98a;
   --status-window-header-bubble-text: #8b4635;
   --status-window-header-title-text: #334155;
-  --status-window-close-button-stroke: #64748b;
-  --status-window-close-button-text: #64748b;
   --status-window-markdown-text: #273444;
   --status-window-markdown-error-text: #b91c1c;
 
@@ -58,4 +56,9 @@
   --about-markup-dim: #8a94a680;
   --about-markup-label: #e7a66f;
   --about-markup-value: #ff5f56;
+
+  --stats-card-background: #fff5ed;
+  --stats-card-border: #e6c8b5;
+  --stats-card-text: #6e3c29;
+  --stats-card-accent: #a84929;
 }
