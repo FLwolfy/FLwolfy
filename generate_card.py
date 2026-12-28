@@ -536,9 +536,24 @@ def draw_about_lines(
         for seg_text, seg_fill, seg_opacity, seg_href in segs:
             if not seg_text:
                 continue
+            seg_x = x_cursor
+            x_cursor += text_cells(seg_text) * char_px
+            leader = re.fullmatch(r"(\.{3,}) *", seg_text) if not seg_href else None
+            if leader:
+                radius = size * 0.065
+                parts.append(
+                    f'<g fill="{seg_fill}" fill-opacity="{seg_opacity}" aria-hidden="true">'
+                    + "".join(
+                        f'<circle cx="{seg_x + (i + 0.5) * char_px:.3f}" '
+                        f'cy="{y - radius:.3f}" r="{radius:.3f}"/>'
+                        for i in range(len(leader[1]))
+                    )
+                    + '</g>'
+                )
+                continue
             link_style = ' style="cursor:pointer; text-decoration:underline;"' if seg_href else ""
             text_node = (
-                f'<text x="{x_cursor}" y="{y}" '
+                f'<text x="{seg_x}" y="{y}" '
                 f'font-size="{size}" fill="{seg_fill}" fill-opacity="{seg_opacity}" '
                 f'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
                 f'xml:space="preserve"{link_style}>{esc(svg_preserve_line(seg_text))}</text>'
@@ -552,7 +567,6 @@ def draw_about_lines(
                     f'</a>'
                 )
             parts.append(text_node)
-            x_cursor += text_cells(seg_text) * char_px
         y += size * line_height
     if clip_id:
         parts.append("</g>")
