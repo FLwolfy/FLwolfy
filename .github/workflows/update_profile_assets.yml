@@ -450,12 +450,17 @@ jobs:
               print(f"Profile views: {total}")
           PY
 
+      - name: Install fonts for the PNG card
+        run: sudo apt-get install -y fonts-noto-color-emoji fonts-noto-cjk
+
       - name: Generate profile cards
-        run: python generate_card.py
+        run: |
+          python generate_card.py
+          python generate_card_png.py
 
       - name: Commit and push
         run: |
-          git add quote/history.txt stats/github_stats.json stats/loc_cache.json stats/profile_views.json stats/stats.svg stats/top-langs.svg status/status.md status/github_emojis_cache.json card-dark.svg card-light.svg homepage-dark.svg homepage-light.svg
+          git add quote/history.txt stats/github_stats.json stats/loc_cache.json stats/profile_views.json stats/stats.svg stats/top-langs.svg status/status.md status/github_emojis_cache.json card-dark.svg card-light.svg card.png homepage-dark.svg homepage-light.svg
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
