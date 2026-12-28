@@ -578,7 +578,7 @@
 <text x="54.0" y="616.3999999999996" font-size="16" fill="#8a94a680" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">. </text>
 <text x="73.52" y="616.3999999999996" font-size="16" fill="#e7a66f" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">Commits: </text>
 <g fill="#8a94a680" fill-opacity="1.0" aria-hidden="true"><circle cx="166.240" cy="615.360" r="1.040"/><circle cx="176.000" cy="615.360" r="1.040"/><circle cx="185.760" cy="615.360" r="1.040"/><circle cx="195.520" cy="615.360" r="1.040"/><circle cx="205.280" cy="615.360" r="1.040"/><circle cx="215.040" cy="615.360" r="1.040"/><circle cx="224.800" cy="615.360" r="1.040"/><circle cx="234.560" cy="615.360" r="1.040"/><circle cx="244.320" cy="615.360" r="1.040"/><circle cx="254.080" cy="615.360" r="1.040"/><circle cx="263.840" cy="615.360" r="1.040"/><circle cx="273.600" cy="615.360" r="1.040"/><circle cx="283.360" cy="615.360" r="1.040"/><circle cx="293.120" cy="615.360" r="1.040"/><circle cx="302.880" cy="615.360" r="1.040"/><circle cx="312.640" cy="615.360" r="1.040"/></g>
-<text x="327.28" y="616.3999999999996" font-size="16" fill="#ff5f56" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">1,067</text>
+<text x="327.28" y="616.3999999999996" font-size="16" fill="#ff5f56" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">1,068</text>
 <text x="54.0" y="638.7999999999996" font-size="16" fill="#8a94a680" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">. </text>
 <text x="73.52" y="638.7999999999996" font-size="16" fill="#e7a66f" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">Stars Earned: </text>
 <g fill="#8a94a680" fill-opacity="1.0" aria-hidden="true"><circle cx="215.040" cy="637.760" r="1.040"/><circle cx="224.800" cy="637.760" r="1.040"/><circle cx="234.560" cy="637.760" r="1.040"/><circle cx="244.320" cy="637.760" r="1.040"/><circle cx="254.080" cy="637.760" r="1.040"/><circle cx="263.840" cy="637.760" r="1.040"/><circle cx="273.600" cy="637.760" r="1.040"/><circle cx="283.360" cy="637.760" r="1.040"/><circle cx="293.120" cy="637.760" r="1.040"/><circle cx="302.880" cy="637.760" r="1.040"/><circle cx="312.640" cy="637.760" r="1.040"/></g>
@@ -586,7 +586,7 @@
 <text x="54.0" y="661.1999999999996" font-size="16" fill="#8a94a680" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">. </text>
 <text x="73.52" y="661.1999999999996" font-size="16" fill="#e7a66f" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">Lines of Code: </text>
 <g fill="#8a94a680" fill-opacity="1.0" aria-hidden="true"><circle cx="224.800" cy="660.160" r="1.040"/><circle cx="234.560" cy="660.160" r="1.040"/><circle cx="244.320" cy="660.160" r="1.040"/><circle cx="254.080" cy="660.160" r="1.040"/><circle cx="263.840" cy="660.160" r="1.040"/><circle cx="273.600" cy="660.160" r="1.040"/><circle cx="283.360" cy="660.160" r="1.040"/><circle cx="293.120" cy="660.160" r="1.040"/><circle cx="302.880" cy="660.160" r="1.040"/><circle cx="312.640" cy="660.160" r="1.040"/></g>
-<text x="327.28" y="661.1999999999996" font-size="16" fill="#ff5f56" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">1,653,562+ / 652,060-</text>
+<text x="327.28" y="661.1999999999996" font-size="16" fill="#ff5f56" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">1,653,571+ / 652,063-</text>
 </g>
 <rect x="36" y="730" width="903.36" height="28" rx="7" fill="#eef3f8" stroke="#ccd6e4" stroke-width="1"/>
 <text x="52" y="749" font-size="13" fill="#d97745" font-family="IBM Plex Mono, SFMono-Regular, Menlo, Consolas, monospace">●</text>
@@ -680,7 +680,7 @@
 <defs><linearGradient id="statsCardGradient" x2="100%" y2="60%"><stop offset="0%" stop-color="#f8f0eb"/><stop offset="100%" stop-color="#efded3"/></linearGradient></defs><style>#statsCards [data-testid="card-bg"] { fill: url(#statsCardGradient); stroke: #e6c8b5; }#statsCards .header, #statsCards .stat, #statsCards .rank-text, #statsCards .lang-name { fill: #6e3c29; }#statsCards .icon { fill: #a84929; }#statsCards .rank-circle, #statsCards .rank-circle-rim { stroke: #a84929; }</style>
 <svg x="967.36" y="682.2746268656716" width="236.37134328358206" height="75.72537313432835" viewBox="0 0 437.0 140.0" preserveAspectRatio="xMidYMid meet">
         <title id="titleId">Aaron Liao's GitHub Stats, Rank: A-</title>
-        <desc id="descId">Total Stars Earned: 33, Total Commits  (last year) : 2810, Total Issues: 164, Contributed to (last year): 15</desc>
+        <desc id="descId">Total Stars Earned: 33, Total Commits  (last year) : 2811, Total Issues: 164, Contributed to (last year): 15</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -740,7 +740,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 63.065505027892975;
+        stroke-dashoffset: 63.065457077188775;
       }
     }
   
@@ -1081,7 +1081,7 @@
 </g>
 </g>
 <rect x="0" y="786" width="1400" height="74" rx="0" fill="#d7dde6" opacity="0.95"/>
-<text x="28" y="831" font-size="18" fill="#5b6473" font-family="Inter, Arial, sans-serif">@FLwolfy · 2026-12-28 15:31 UTC+8</text>
+<text x="28" y="831" font-size="18" fill="#5b6473" font-family="Inter, Arial, sans-serif">@FLwolfy · 2026-12-28 15:33 UTC+8</text>
 <text x="700.0" y="831" font-size="18" fill="#5b6473" font-family="Inter, Arial, sans-serif" text-anchor="middle">hsuankailiao@gmail.com</text>
 <text x="1372" y="831" font-size="18" fill="#5b6473" font-family="Inter, Arial, sans-serif" text-anchor="end">Profile Views · 5</text>
 <g opacity="0" transform="translate(0,14)"><animate attributeName="opacity" begin="1.18s" dur="0.46s" values="0;1" fill="freeze"/><animateTransform attributeName="transform" type="translate" begin="1.18s" dur="0.46s" values="0 14;0 0" fill="freeze"/>
