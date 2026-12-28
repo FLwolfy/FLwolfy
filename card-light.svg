@@ -22,7 +22,7 @@
 <rect x="320.0" y="28.0" width="634.36" height="30.0" rx="12" fill="#f8f0eb"/>
 <rect x="330.0" y="34.0" width="122.0" height="21.0" rx="6" fill="#f5ece6" stroke="#e5d2c6"/>
 <text x="342.0" y="48.0" font-size="13" fill="#334155" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">daily.quotes</text>
-<text x="825.9200000000001" y="48.0" font-size="11" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">11/13/25</text>
+<text x="825.9200000000001" y="48.0" font-size="11" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">12/28/26</text>
 <text x="922.86" y="48.0" font-size="11" fill="#64748b" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">UTF-8</text>
 <circle cx="942.36" cy="43.5" r="5.5" fill="#ff5f56"/>
 <rect x="320.0" y="58.0" width="32.0" height="710.0" fill="#f6efea" opacity="0.98"/>
@@ -677,7 +677,10 @@
 </g>
 <g opacity="0"><animate attributeName="opacity" begin="0.70s" dur="0.42s" values="0;1" fill="freeze"/>
 <g id="statsCards" clip-path="url(#statsClip)">
-<defs><linearGradient id="statsCardGradient" x2="100%" y2="60%"><stop offset="0%" stop-color="#f8f0eb"/><stop offset="100%" stop-color="#efded3"/></linearGradient></defs><style>#statsCards [data-testid="card-bg"] { fill: url(#statsCardGradient); stroke: #e6c8b5; }#statsCards .header, #statsCards .stat, #statsCards .rank-text, #statsCards .lang-name { fill: #6e3c29; }#statsCards .icon { fill: #a84929; }#statsCards .rank-circle, #statsCards .rank-circle-rim { stroke: #a84929; }</style>
+<defs>
+<linearGradient id="statsLeftGradient" gradientTransform="rotate(30)" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#bf663b"/><stop offset="100%" stop-color="#f8f0eb"/></linearGradient>
+<linearGradient id="statsRightGradient" gradientTransform="rotate(30)" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f8f0eb"/><stop offset="100%" stop-color="#bf663b"/></linearGradient>
+</defs><style>#statsCards > svg:first-of-type [data-testid="card-bg"] { fill: url(#statsLeftGradient); }#statsCards > svg:last-of-type [data-testid="card-bg"] { fill: url(#statsRightGradient); }#statsCards [data-testid="card-bg"] { stroke: #e6c8b5; }#statsCards .header, #statsCards .stat, #statsCards .rank-text, #statsCards .lang-name { fill: #181412; }#statsCards .icon { fill: #3d302a; }#statsCards .rank-circle, #statsCards .rank-circle-rim { stroke: #3d302a; }</style>
 <svg x="967.36" y="682.2746268656716" width="236.37134328358206" height="75.72537313432835" viewBox="0 0 437.0 140.0" preserveAspectRatio="xMidYMid meet">
         <title id="titleId">Aaron Liao's GitHub Stats, Rank: A-</title>
         <desc id="descId">Total Stars Earned: 33, Total Commits  (last year) : 2811, Total Issues: 164, Contributed to (last year): 15</desc>
@@ -1081,7 +1084,7 @@
 </g>
 </g>
 <rect x="0" y="786" width="1400" height="74" rx="0" fill="#d7dde6" opacity="0.95"/>
-<text x="28" y="831" font-size="18" fill="#5b6473" font-family="Inter, Arial, sans-serif">@FLwolfy · 2026-12-28 15:33 UTC+8</text>
+<text x="28" y="831" font-size="18" fill="#5b6473" font-family="Inter, Arial, sans-serif">@FLwolfy · 2026-12-28 15:38 UTC+8</text>
 <text x="700.0" y="831" font-size="18" fill="#5b6473" font-family="Inter, Arial, sans-serif" text-anchor="middle">hsuankailiao@gmail.com</text>
 <text x="1372" y="831" font-size="18" fill="#5b6473" font-family="Inter, Arial, sans-serif" text-anchor="end">Profile Views · 5</text>
 <g opacity="0" transform="translate(0,14)"><animate attributeName="opacity" begin="1.18s" dur="0.46s" values="0;1" fill="freeze"/><animateTransform attributeName="transform" type="translate" begin="1.18s" dur="0.46s" values="0 14;0 0" fill="freeze"/>

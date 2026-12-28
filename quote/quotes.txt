@@ -1,16 +1,13 @@
-################################################
-##### [11/13/25] LATEST QUOTES UPDATE TIME #####
-################################################
+# Start each quote with [QUOTE n] and put the author after ---.
 
-## QUOTE 1
+[QUOTE 1]
 "The art of being wise is the art of knowing what to overlook."
 --- William James
 
-## QUOTE 2
+[QUOTE 2]
 "Well done is better than well said."
 --- Benjamin Franklin
 
-## QUOTE 3
+[QUOTE 3]
 "What stands in the way becomes the way."
 --- Marcus Aurelius
-################################################

@@ -10,6 +10,8 @@ import subprocess
 import sys
 import unicodedata
 
+from profile_quotes import load_quotes
+
 BASE_DIR = Path(__file__).resolve().parent
 CONFIG_FILE = BASE_DIR / "config.json"
 
@@ -153,9 +155,9 @@ if not isinstance(color_themes, dict) or not color_themes:
 selected_theme = os.environ.get("PROFILE_CARD_RENDER_THEME", "").strip()
 selected_output = os.environ.get("PROFILE_CARD_RENDER_OUTPUT", "").strip()
 suppress_single_output_log = os.environ.get("PROFILE_CARD_SUPPRESS_SINGLE_LOG", "").strip() == "1"
-render_timestamp = os.environ.get("PROFILE_CARD_RENDER_TIMESTAMP") or datetime.now(
-    ZoneInfo("Asia/Taipei")
-).strftime("%Y-%m-%d %H:%M UTC+8")
+render_timestamp = os.environ.get("PROFILE_CARD_RENDER_TIMESTAMP")
+taipei = ZoneInfo("Asia/Taipei")
+rendered_at = datetime.fromisoformat(render_timestamp).astimezone(taipei) if render_timestamp else datetime.now(taipei)
 
 if not selected_theme:
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -167,7 +169,7 @@ if not selected_theme:
         env["PROFILE_CARD_RENDER_THEME"] = theme_name
         env["PROFILE_CARD_RENDER_OUTPUT"] = str(target_path)
         env["PROFILE_CARD_SUPPRESS_SINGLE_LOG"] = "1"
-        env["PROFILE_CARD_RENDER_TIMESTAMP"] = render_timestamp
+        env["PROFILE_CARD_RENDER_TIMESTAMP"] = rendered_at.isoformat()
         subprocess.run([sys.executable, script_path], check=True, env=env)
         try:
             generated_paths.append(str(target_path.relative_to(BASE_DIR)))
@@ -583,58 +585,6 @@ def draw_about_lines(
     return "\n".join(parts)
 
 
-def load_quotes(quotes_path: Path) -> list[str]:
-    lines = quotes_path.read_text(encoding="utf-8").splitlines()
-    quotes: list[list[str]] = []
-    current: list[str] = []
-    in_quote = False
-
-    for line in lines:
-        s = line.strip()
-        if s.startswith("## QUOTE"):
-            if current:
-                quotes.append(current)
-                current = []
-            in_quote = True
-            continue
-        if not in_quote:
-            continue
-        if not s or s.startswith("#####") or s.startswith("####") or s.startswith("## "):
-            continue
-        if s.startswith("---"):
-            current.append("——— " + s[3:].strip())
-        else:
-            current.append(s.strip('"'))
-
-    if current:
-        quotes.append(current)
-
-    merged: list[str] = []
-    for q in quotes:
-        body_parts = [line for line in q if line and not line.startswith("—")]
-        author_parts = [line for line in q if line.startswith("—")]
-        body = " ".join(body_parts).strip()
-        author = " ".join(author_parts).strip()
-        if body and author:
-            merged.append(f"{body}\n{author}")
-        elif body:
-            merged.append(body)
-        elif author:
-            merged.append(author)
-    merged = [q for q in merged if q]
-    if not merged:
-        merged = ["No quotes found."]
-    return merged
-
-
-def extract_quotes_update_time(quotes_path: Path) -> str:
-    text = quotes_path.read_text(encoding="utf-8")
-    m = re.search(r"\[\s*([^\]]+?)\s*\]\s+LATEST QUOTES UPDATE TIME", text)
-    if not m:
-        return "N/A"
-    return m.group(1).strip()
-
-
 _github_emoji_map_cache: dict[str, str] | None = None
 
 
@@ -958,7 +908,7 @@ if not about_lines:
     about_lines = [""]
 
 quotes = load_quotes(BASE_DIR / quotes_file)
-quotes_update_time = extract_quotes_update_time(BASE_DIR / quotes_file)
+quotes_update_time = rendered_at.strftime("%m/%d/%y")
 status_md_path = BASE_DIR / status_file
 status_raw = status_md_path.read_text(encoding="utf-8") if status_md_path.exists() else ""
 status_header_token, status_raw = parse_status_header_tag(status_raw)
@@ -1757,18 +1707,27 @@ parts.append(
     f'<animate attributeName="opacity" begin="{intro_misc_begin:.2f}s" dur="0.42s" values="0;1" fill="freeze"/>'
 )
 parts.append('<g id="statsCards" clip-path="url(#statsClip)">')
-stats_bg_end = color_token_optional("stats_card.gradient_end", "")
-if stats_bg_end:
+stats_bg_outer = color_token_optional("stats_card.gradient_outer", "")
+if stats_bg_outer:
     stats_border = color_token("stats_card.border")
     stats_text = color_token("stats_card.text")
     stats_accent = color_token("stats_card.accent")
+    parts.append("<defs>")
+    for gradient_id, start, end in (
+        ("statsLeftGradient", stats_bg_outer, QUOTES_HEADER_BG),
+        ("statsRightGradient", QUOTES_HEADER_BG, stats_bg_outer),
+    ):
+        parts.append(
+            f'<linearGradient id="{gradient_id}" gradientTransform="rotate(30)" gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0%" stop-color="{start}"/><stop offset="100%" stop-color="{end}"/>'
+            f'</linearGradient>'
+        )
     parts.append(
-        f'<defs><linearGradient id="statsCardGradient" x2="100%" y2="60%">'
-        f'<stop offset="0%" stop-color="{QUOTES_HEADER_BG}"/>'
-        f'<stop offset="100%" stop-color="{stats_bg_end}"/>'
-        f'</linearGradient></defs>'
+        '</defs>'
         f'<style>'
-        f'#statsCards [data-testid="card-bg"] {{ fill: url(#statsCardGradient); stroke: {stats_border}; }}'
+        f'#statsCards > svg:first-of-type [data-testid="card-bg"] {{ fill: url(#statsLeftGradient); }}'
+        f'#statsCards > svg:last-of-type [data-testid="card-bg"] {{ fill: url(#statsRightGradient); }}'
+        f'#statsCards [data-testid="card-bg"] {{ stroke: {stats_border}; }}'
         f'#statsCards .header, #statsCards .stat, #statsCards .rank-text, #statsCards .lang-name {{ fill: {stats_text}; }}'
         f'#statsCards .icon {{ fill: {stats_accent}; }}'
         f'#statsCards .rank-circle, #statsCards .rank-circle-rim {{ stroke: {stats_accent}; }}'
@@ -1796,7 +1755,7 @@ info_pad_x = 28
 
 parts.append(
     f'<text x="{card_x + info_pad_x}" y="{info_text_y}" font-size="18" fill="{MUTED}" '
-    f'font-family="Inter, Arial, sans-serif">@{esc(username)} · {esc(render_timestamp)}</text>'
+    f'font-family="Inter, Arial, sans-serif">@{esc(username)} · {rendered_at:%Y-%m-%d %H:%M} UTC+8</text>'
 )
 
 parts.append(
