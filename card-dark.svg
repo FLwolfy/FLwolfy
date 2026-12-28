@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860">
+<svg xmlns="http://www.w3.org/2000/svg" id="profileCard" width="1400" height="860" viewBox="0 0 1400 860">
+<style>#profileCard > .profile-surface:hover > .profile-outline { stroke: #8cc8ff; }@media (prefers-reduced-motion: no-preference) {#profileCard .profile-outline { transition: stroke .18s ease; }}</style>
 <defs>
 <clipPath id="cardContentClip"><rect x="2.7" y="2.7" width="1394.6" height="854.6" rx="17.3" /></clipPath>
 <clipPath id="asciiClip"><rect x="984.7199999999999" y="57.95399999999999" width="381.91999999999996" height="579.852" /></clipPath>
@@ -8,6 +9,7 @@
 <clipPath id="statusHeaderBubbleClip"><rect x="653.36" y="585.0" width="30.0" height="16.0" rx="8.0" /></clipPath>
 <clipPath id="nameTypeClip0"><rect x="36" y="85.22" width="0" height="53.36"><animate attributeName="width" begin="0.18s" dur="0.46s" values="0;277.47" fill="freeze"/></rect></clipPath>
 </defs>
+<g class="profile-surface">
 <rect x="0" y="0" width="1400" height="860" rx="20.0" fill="#161b22"/>
 <g clip-path="url(#cardContentClip)">
 <polygon points="0,412.8 0,0 840.0,0" fill="#1f6feb" opacity="0.18"/>
@@ -1101,5 +1103,5 @@
 </g>
 </g>
 </g>
-<rect x="2.5" y="2.5" width="1395.0" height="855.0" rx="17.5" fill="none" stroke="#c9d1d9" stroke-width="5.0"/>
-</svg>
+<rect class="profile-outline" x="2.5" y="2.5" width="1395.0" height="855.0" rx="17.5" fill="none" stroke="#c9d1d9" stroke-width="5.0"/>
+</g></svg>

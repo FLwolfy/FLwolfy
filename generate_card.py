@@ -1367,7 +1367,10 @@ card_border_h_inner = card_h - card_border_w
 card_border_rx = max(0.0, card_radius - card_border_inset)
 
 parts = [
-    f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
+    f'<svg xmlns="http://www.w3.org/2000/svg" id="profileCard" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
+    '<style>#profileCard > .profile-surface:hover > .profile-outline { stroke: ' + EDGE_HIGHLIGHT + '; }'
+    '@media (prefers-reduced-motion: no-preference) {'
+    '#profileCard .profile-outline { transition: stroke .18s ease; }}</style>',
     "<defs>",
     f'<clipPath id="cardContentClip"><rect x="{card_x + card_content_inset}" y="{card_y + card_content_inset}" width="{card_w - card_content_inset * 2}" height="{card_h - card_content_inset * 2}" rx="{card_content_rx}" /></clipPath>',
     f'<clipPath id="asciiClip"><rect x="{crop_x}" y="{crop_y}" width="{crop_w}" height="{crop_h}" /></clipPath>',
@@ -1378,6 +1381,7 @@ parts = [
     *name_defs,
     *quote_defs,
     "</defs>",
+    '<g class="profile-surface">',
 ]
 
 parts.append(
@@ -1794,28 +1798,35 @@ parts.extend(status_window_parts)
 parts.append("</g>")
 parts.append('</g>')
 parts.append(
-    f'<rect x="{card_border_x}" y="{card_border_y}" width="{card_border_w_inner}" height="{card_border_h_inner}" '
+    f'<rect class="profile-outline" x="{card_border_x}" y="{card_border_y}" width="{card_border_w_inner}" height="{card_border_h_inner}" '
     f'rx="{card_border_rx}" fill="none" stroke="{CARD_OUTLINE_STROKE}" stroke-width="{card_border_w}"/>'
 )
-parts.append("</svg>")
+parts.append("</g></svg>")
 
 output_path.write_text("\n".join(parts), encoding="utf-8")
 if homepage_output := os.environ.get("PROFILE_CARD_RENDER_HOMEPAGE_OUTPUT"):
+    pill_background, pill_tint, pill_border, pill_ink, pill_accent = (
+        ("#241c20", "#452921", "#79574b", "#fff0e8", "#f3ad8e") if selected_theme == "dark" else
+        ("#fff8f4", "#fbe8dd", "#e4baaa", "#532e23", "#99513c")
+    )
     Path(homepage_output).write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="400" height="60" viewBox="0 0 400 60">\n'
-        f'<title>Visit my homepage</title>\n'
-        f'<defs><clipPath id="homepagePanel"><rect x="1.5" y="1.5" width="397" height="57" rx="12"/></clipPath></defs>\n'
-        f'<g clip-path="url(#homepagePanel)">\n'
-        f'<rect width="400" height="60" fill="{CARD}"/>\n'
-        f'<path d="M0 0H138L0 48Z" fill="{FLAG}" opacity="0.24"/>\n'
-        f'<path d="M400 30V60H307Z" fill="{ACCENT_SECONDARY}" opacity="0.24"/>\n'
-        f'<text x="193" y="36" text-anchor="middle" font-family="Inter, Arial, sans-serif" '
-        f'font-size="19" font-weight="700" fill="{TEXT}">Visit my homepage</text>\n'
-        f'<path d="M320 30h16m-6-6 6 6-6 6" fill="none" stroke="{TEXT}" opacity="0.75" '
-        f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>\n'
-        f'</g>\n'
-        f'<rect x="1.5" y="1.5" width="397" height="57" rx="12" fill="none" '
-        f'stroke="{CARD_OUTLINE_STROKE}" stroke-width="3"/>\n</svg>\n',
+        '<svg xmlns="http://www.w3.org/2000/svg" id="homepageButton" width="174" height="36" viewBox="0 0 174 36">\n'
+        '<title>Visit My Homepage</title>\n'
+        f'<style>#homepageButton > .button-surface:hover .pill {{ stroke: {pill_accent}; }}'
+        '#homepageButton > .button-surface:hover .arrow { transform: translate(2px, -1px); }'
+        '@media (prefers-reduced-motion: no-preference) {'
+        '.pill { transition: stroke .18s ease; } .arrow { transition: transform .18s ease; }}</style>\n'
+        '<defs><linearGradient id="pillFill" x2="1" y2="1">'
+        f'<stop stop-color="{pill_background}"/><stop offset="1" stop-color="{pill_tint}"/>'
+        '</linearGradient></defs>\n'
+        '<g class="button-surface">\n'
+        '<rect class="pill" x="2.5" y="2.5" width="169" height="31" rx="15.5" '
+        f'fill="url(#pillFill)" stroke="{pill_border}"/>\n'
+        '<text x="74" y="23" text-anchor="middle" font-family="Inter, Arial, sans-serif" '
+        f'font-size="13" font-weight="700" fill="{pill_ink}">Visit My Homepage</text>\n'
+        f'<circle cx="150" cy="18" r="10" fill="{pill_accent}" opacity="0.12"/>\n'
+        f'<path class="arrow" d="m147 21 6-6m-5 0h5v5" fill="none" stroke="{pill_accent}" '
+        'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>\n</g></svg>\n',
         encoding="utf-8",
     )
 if not suppress_single_output_log:
