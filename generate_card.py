@@ -1805,27 +1805,29 @@ parts.append("</g></svg>")
 
 output_path.write_text("\n".join(parts), encoding="utf-8")
 if homepage_output := os.environ.get("PROFILE_CARD_RENDER_HOMEPAGE_OUTPUT"):
-    pill_background, pill_tint, pill_border, pill_ink, pill_accent = (
-        ("#241c20", "#452921", "#79574b", "#fff0e8", "#f3ad8e") if selected_theme == "dark" else
-        ("#fff8f4", "#fbe8dd", "#e4baaa", "#532e23", "#99513c")
+    button_bg, left_cut, right_cut, button_border, button_ink, button_accent = (
+        ("#24252e", "#443039", "#58382e", "#69515a", "#f5e7df", "#f3ad8e") if selected_theme == "dark" else
+        ("#f8f3ee", "#f1d4c5", "#efdcc9", "#d4b6a4", "#422d27", "#8e4936")
     )
     Path(homepage_output).write_text(
-        '<svg xmlns="http://www.w3.org/2000/svg" id="homepageButton" width="174" height="36" viewBox="0 0 174 36">\n'
+        '<svg xmlns="http://www.w3.org/2000/svg" id="homepageButton" width="232" height="40" viewBox="0 0 232 40">\n'
         '<title>Visit My Homepage</title>\n'
-        f'<style>#homepageButton > .button-surface:hover .pill {{ stroke: {pill_accent}; }}'
-        '#homepageButton > .button-surface:hover .arrow { transform: translate(2px, -1px); }'
+        f'<style>#homepageButton > .button-surface:hover .button-outline {{ stroke: {button_accent}; }}'
+        '#homepageButton > .button-surface:hover .arrow { transform: translateX(2px); }'
         '@media (prefers-reduced-motion: no-preference) {'
-        '.pill { transition: stroke .18s ease; } .arrow { transition: transform .18s ease; }}</style>\n'
-        '<defs><linearGradient id="pillFill" x2="1" y2="1">'
-        f'<stop stop-color="{pill_background}"/><stop offset="1" stop-color="{pill_tint}"/>'
-        '</linearGradient></defs>\n'
+        '.button-outline { transition: stroke .18s ease; } .arrow { transition: transform .18s ease; }}</style>\n'
+        '<defs><clipPath id="homepagePanel"><rect x="2" y="2" width="228" height="36" rx="8"/></clipPath></defs>\n'
         '<g class="button-surface">\n'
-        '<rect class="pill" x="2.5" y="2.5" width="169" height="31" rx="15.5" '
-        f'fill="url(#pillFill)" stroke="{pill_border}"/>\n'
-        '<text x="74" y="23" text-anchor="middle" font-family="Inter, Arial, sans-serif" '
-        f'font-size="13" font-weight="700" fill="{pill_ink}">Visit My Homepage</text>\n'
-        f'<circle cx="150" cy="18" r="10" fill="{pill_accent}" opacity="0.12"/>\n'
-        f'<path class="arrow" d="m147 21 6-6m-5 0h5v5" fill="none" stroke="{pill_accent}" '
+        '<g clip-path="url(#homepagePanel)">\n'
+        f'<rect width="232" height="40" fill="{button_bg}"/>\n'
+        f'<path d="M0 0H81L0 39Z" fill="{left_cut}"/>\n'
+        f'<path d="M232 10V40H169Z" fill="{right_cut}"/>\n'
+        '</g>\n'
+        '<rect class="button-outline" x="2" y="2" width="228" height="36" rx="8" '
+        f'fill="none" stroke="{button_border}" stroke-width="2"/>\n'
+        '<text x="112" y="25" text-anchor="middle" font-family="Inter, Arial, sans-serif" '
+        f'font-size="15" font-weight="700" fill="{button_ink}">Visit My Homepage</text>\n'
+        f'<path class="arrow" d="M199 20h13m-5-5 5 5-5 5" fill="none" stroke="{button_accent}" '
         'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>\n</g></svg>\n',
         encoding="utf-8",
     )

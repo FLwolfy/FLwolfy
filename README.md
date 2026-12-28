@@ -7,7 +7,7 @@
   <a href="https://flwolfy.github.io/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./homepage-dark.svg">
-      <img alt="Visit My Homepage" src="./homepage-light.svg" width="174">
+      <img alt="Visit My Homepage" src="./homepage-light.svg" width="232">
     </picture>
   </a>
 </p>
