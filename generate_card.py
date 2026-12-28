@@ -1806,7 +1806,8 @@ parts.append("</g></svg>")
 output_path.write_text("\n".join(parts), encoding="utf-8")
 if homepage_output := os.environ.get("PROFILE_CARD_RENDER_HOMEPAGE_OUTPUT"):
     button_bg, left_cut, right_cut, button_border, button_ink, button_accent = (
-        ("#24252e", "#443039", "#58382e", "#69515a", "#f5e7df", "#f3ad8e") if selected_theme == "dark" else
+        (CARD, QUOTES_TAB_BG, ACCENT_SECONDARY, CARD_OUTLINE_STROKE, TEXT, color_token("about_markup.label"))
+        if selected_theme == "dark" else
         ("#f8f3ee", "#f1d4c5", "#efdcc9", "#d4b6a4", "#422d27", "#8e4936")
     )
     Path(homepage_output).write_text(
