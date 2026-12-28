@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="60" viewBox="0 0 400 60">
+<title>Visit my homepage</title>
+<defs><clipPath id="homepagePanel"><rect x="1.5" y="1.5" width="397" height="57" rx="12"/></clipPath></defs>
+<g clip-path="url(#homepagePanel)">
+<rect width="400" height="60" fill="#e6ebf2"/>
+<path d="M0 0H138L0 48Z" fill="#e48a67" opacity="0.24"/>
+<path d="M400 30V60H307Z" fill="#d97757" opacity="0.24"/>
+<text x="193" y="36" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2937">Visit my homepage</text>
+<path d="M320 30h16m-6-6 6 6-6 6" fill="none" stroke="#1f2937" opacity="0.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="1.5" y="1.5" width="397" height="57" rx="12" fill="none" stroke="#c8d2e0" stroke-width="3"/>
+</svg>

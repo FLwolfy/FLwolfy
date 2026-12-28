@@ -455,13 +455,13 @@ jobs:
 
       - name: Commit and push
         run: |
-          if git diff --quiet; then
+          git add quote/history.txt stats/github_stats.json stats/loc_cache.json stats/profile_views.json stats/stats.svg stats/top-langs.svg status/status.md status/github_emojis_cache.json card-dark.svg card-light.svg homepage-dark.svg homepage-light.svg
+          if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add quote/history.txt stats/github_stats.json stats/loc_cache.json stats/profile_views.json stats/stats.svg stats/top-langs.svg status/status.md status/github_emojis_cache.json card-dark.svg card-light.svg
           git commit -m "chore: auto refresh profile assets [skip ci]"
           git push

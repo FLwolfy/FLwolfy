@@ -165,16 +165,19 @@ if not selected_theme:
     script_path = str(Path(__file__).resolve())
     for theme_name in color_themes:
         target_path = output_dir / f"{output_base_name}-{theme_name}.svg"
+        homepage_path = output_dir / f"homepage-{theme_name}.svg"
         env = os.environ.copy()
         env["PROFILE_CARD_RENDER_THEME"] = theme_name
         env["PROFILE_CARD_RENDER_OUTPUT"] = str(target_path)
+        env["PROFILE_CARD_RENDER_HOMEPAGE_OUTPUT"] = str(homepage_path)
         env["PROFILE_CARD_SUPPRESS_SINGLE_LOG"] = "1"
         env["PROFILE_CARD_RENDER_TIMESTAMP"] = rendered_at.isoformat()
         subprocess.run([sys.executable, script_path], check=True, env=env)
-        try:
-            generated_paths.append(str(target_path.relative_to(BASE_DIR)))
-        except ValueError:
-            generated_paths.append(str(target_path))
+        for generated_path in (target_path, homepage_path):
+            try:
+                generated_paths.append(str(generated_path.relative_to(BASE_DIR)))
+            except ValueError:
+                generated_paths.append(str(generated_path))
     print("Generated:", ", ".join(generated_paths))
     raise SystemExit(0)
 
@@ -1524,7 +1527,13 @@ parts.append(
 parts.append(
     quote_title_chevron(quote_title_chevron_right, quote_title_center_x + quote_title_tip_dx, QUOTES_TITLE)
 )
+parts.append(
+    f'<g id="dailyQuoteBody" data-x="{quotes_body_x}" data-y="{quote_title_baseline + 12}" '
+    f'data-width="{quotes_body_w}" data-height="{quotes_y + quotes_h - quotes_pad_y - quote_title_baseline - 12}" '
+    f'fill="{QUOTES_TEXT}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">'
+)
 parts.extend(quote_groups)
+parts.append("</g>")
 parts.append("</g>")
 
 # status.md window (UE-style)
@@ -1763,7 +1772,7 @@ info_pad_x = 28
 
 parts.append(
     f'<text x="{card_x + info_pad_x}" y="{info_text_y}" font-size="18" fill="{MUTED}" '
-    f'font-family="Inter, Arial, sans-serif">@{esc(username)} · {rendered_at:%Y-%m-%d %H:%M} UTC+8</text>'
+    f'font-family="Inter, Arial, sans-serif">@{esc(username)} · {rendered_at:%Y-%m-%d}</text>'
 )
 
 parts.append(
@@ -1791,5 +1800,23 @@ parts.append(
 parts.append("</svg>")
 
 output_path.write_text("\n".join(parts), encoding="utf-8")
+if homepage_output := os.environ.get("PROFILE_CARD_RENDER_HOMEPAGE_OUTPUT"):
+    Path(homepage_output).write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="400" height="60" viewBox="0 0 400 60">\n'
+        f'<title>Visit my homepage</title>\n'
+        f'<defs><clipPath id="homepagePanel"><rect x="1.5" y="1.5" width="397" height="57" rx="12"/></clipPath></defs>\n'
+        f'<g clip-path="url(#homepagePanel)">\n'
+        f'<rect width="400" height="60" fill="{CARD}"/>\n'
+        f'<path d="M0 0H138L0 48Z" fill="{FLAG}" opacity="0.24"/>\n'
+        f'<path d="M400 30V60H307Z" fill="{ACCENT_SECONDARY}" opacity="0.24"/>\n'
+        f'<text x="193" y="36" text-anchor="middle" font-family="Inter, Arial, sans-serif" '
+        f'font-size="19" font-weight="700" fill="{TEXT}">Visit my homepage</text>\n'
+        f'<path d="M320 30h16m-6-6 6 6-6 6" fill="none" stroke="{TEXT}" opacity="0.75" '
+        f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>\n'
+        f'</g>\n'
+        f'<rect x="1.5" y="1.5" width="397" height="57" rx="12" fill="none" '
+        f'stroke="{CARD_OUTLINE_STROKE}" stroke-width="3"/>\n</svg>\n',
+        encoding="utf-8",
+    )
 if not suppress_single_output_log:
     print(f"Generated {output_label}")
