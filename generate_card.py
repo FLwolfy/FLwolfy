@@ -1,4 +1,6 @@
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 import base64
 import html
 import json
@@ -151,6 +153,9 @@ if not isinstance(color_themes, dict) or not color_themes:
 selected_theme = os.environ.get("PROFILE_CARD_RENDER_THEME", "").strip()
 selected_output = os.environ.get("PROFILE_CARD_RENDER_OUTPUT", "").strip()
 suppress_single_output_log = os.environ.get("PROFILE_CARD_SUPPRESS_SINGLE_LOG", "").strip() == "1"
+render_timestamp = os.environ.get("PROFILE_CARD_RENDER_TIMESTAMP") or datetime.now(
+    ZoneInfo("Asia/Taipei")
+).strftime("%Y-%m-%d %H:%M UTC+8")
 
 if not selected_theme:
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -162,6 +167,7 @@ if not selected_theme:
         env["PROFILE_CARD_RENDER_THEME"] = theme_name
         env["PROFILE_CARD_RENDER_OUTPUT"] = str(target_path)
         env["PROFILE_CARD_SUPPRESS_SINGLE_LOG"] = "1"
+        env["PROFILE_CARD_RENDER_TIMESTAMP"] = render_timestamp
         subprocess.run([sys.executable, script_path], check=True, env=env)
         try:
             generated_paths.append(str(target_path.relative_to(BASE_DIR)))
@@ -1790,7 +1796,7 @@ info_pad_x = 28
 
 parts.append(
     f'<text x="{card_x + info_pad_x}" y="{info_text_y}" font-size="18" fill="{MUTED}" '
-    f'font-family="Inter, Arial, sans-serif">@{esc(username)}</text>'
+    f'font-family="Inter, Arial, sans-serif">@{esc(username)} · {esc(render_timestamp)}</text>'
 )
 
 parts.append(
