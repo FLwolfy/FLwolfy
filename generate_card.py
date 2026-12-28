@@ -1751,14 +1751,18 @@ parts.append(
     f'<animate attributeName="opacity" begin="{intro_misc_begin:.2f}s" dur="0.42s" values="0;1" fill="freeze"/>'
 )
 parts.append('<g id="statsCards" clip-path="url(#statsClip)">')
-stats_bg = color_token_optional("stats_card.background", "")
-if stats_bg:
+stats_bg_end = color_token_optional("stats_card.gradient_end", "")
+if stats_bg_end:
     stats_border = color_token("stats_card.border")
     stats_text = color_token("stats_card.text")
     stats_accent = color_token("stats_card.accent")
     parts.append(
+        f'<defs><linearGradient id="statsCardGradient" x2="100%" y2="60%">'
+        f'<stop offset="0%" stop-color="{QUOTES_HEADER_BG}"/>'
+        f'<stop offset="100%" stop-color="{stats_bg_end}"/>'
+        f'</linearGradient></defs>'
         f'<style>'
-        f'#statsCards [data-testid="card-bg"] {{ fill: {stats_bg}; stroke: {stats_border}; }}'
+        f'#statsCards [data-testid="card-bg"] {{ fill: url(#statsCardGradient); stroke: {stats_border}; }}'
         f'#statsCards .header, #statsCards .stat, #statsCards .rank-text, #statsCards .lang-name {{ fill: {stats_text}; }}'
         f'#statsCards .icon {{ fill: {stats_accent}; }}'
         f'#statsCards .rank-circle, #statsCards .rank-circle-rim {{ stroke: {stats_accent}; }}'
@@ -1790,8 +1794,8 @@ parts.append(
 )
 
 parts.append(
-    f'<text x="{card_x + card_w * 0.34}" y="{info_text_y}" font-size="18" fill="{MUTED}" '
-    f'font-family="Inter, Arial, sans-serif">{esc(email)}</text>'
+    f'<text x="{card_x + card_w / 2}" y="{info_text_y}" font-size="18" fill="{MUTED}" '
+    f'font-family="Inter, Arial, sans-serif" text-anchor="middle">{esc(email)}</text>'
 )
 
 parts.append(
