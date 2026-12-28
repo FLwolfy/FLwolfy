@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Archive changed daily quotes
+      - name: Sync daily quote history from the quote commit
         run: |
           python -B -m unittest discover -s tests
           python -B profile_quotes.py

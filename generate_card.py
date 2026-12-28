@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unicodedata
 
-from profile_quotes import load_quotes
+from profile_quotes import load_quotes, quote_commit_time
 
 BASE_DIR = Path(__file__).resolve().parent
 CONFIG_FILE = BASE_DIR / "config.json"
@@ -907,8 +907,9 @@ about_lines = [normalize_tabs(line.rstrip("\n\r")) for line in about_raw.splitli
 if not about_lines:
     about_lines = [""]
 
-quotes = load_quotes(BASE_DIR / quotes_file)
-quotes_update_time = rendered_at.strftime("%m/%d/%y")
+quotes_path = BASE_DIR / quotes_file
+quotes = load_quotes(quotes_path)
+quotes_update_time = quote_commit_time(quotes_path, rendered_at).strftime("%m/%d/%y")
 status_md_path = BASE_DIR / status_file
 status_raw = status_md_path.read_text(encoding="utf-8") if status_md_path.exists() else ""
 status_header_token, status_raw = parse_status_header_tag(status_raw)
@@ -1711,15 +1712,20 @@ stats_bg_outer = color_token_optional("stats_card.gradient_outer", "")
 if stats_bg_outer:
     stats_border = color_token("stats_card.border")
     stats_text = color_token("stats_card.text")
-    stats_accent = color_token("stats_card.accent")
+    stats_left_text = color_token("stats_card.left_text")
+    stats_left_accent = color_token("stats_card.left_accent")
     parts.append("<defs>")
-    for gradient_id, start, end in (
-        ("statsLeftGradient", stats_bg_outer, QUOTES_HEADER_BG),
-        ("statsRightGradient", QUOTES_HEADER_BG, stats_bg_outer),
+    mirror_transform = (
+        f'translate({stats_vb_w} 0) '
+        f'scale({-stats_vb_w / langs_vb_w} {stats_vb_h / langs_vb_h})'
+    )
+    for gradient_id, transform in (
+        ("statsLeftGradient", f"{mirror_transform} rotate(30)"),
+        ("statsRightGradient", "rotate(30)"),
     ):
         parts.append(
-            f'<linearGradient id="{gradient_id}" gradientTransform="rotate(30)" gradientUnits="userSpaceOnUse">'
-            f'<stop offset="0%" stop-color="{start}"/><stop offset="100%" stop-color="{end}"/>'
+            f'<linearGradient id="{gradient_id}" gradientTransform="{transform}" gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0%" stop-color="{QUOTES_HEADER_BG}"/><stop offset="100%" stop-color="{stats_bg_outer}"/>'
             f'</linearGradient>'
         )
     parts.append(
@@ -1728,9 +1734,11 @@ if stats_bg_outer:
         f'#statsCards > svg:first-of-type [data-testid="card-bg"] {{ fill: url(#statsLeftGradient); }}'
         f'#statsCards > svg:last-of-type [data-testid="card-bg"] {{ fill: url(#statsRightGradient); }}'
         f'#statsCards [data-testid="card-bg"] {{ stroke: {stats_border}; }}'
-        f'#statsCards .header, #statsCards .stat, #statsCards .rank-text, #statsCards .lang-name {{ fill: {stats_text}; }}'
-        f'#statsCards .icon {{ fill: {stats_accent}; }}'
-        f'#statsCards .rank-circle, #statsCards .rank-circle-rim {{ stroke: {stats_accent}; }}'
+        f'#statsCards > svg:first-of-type {{ --stats-text: {stats_left_text}; }}'
+        f'#statsCards .header, #statsCards .stat, #statsCards .rank-text, #statsCards .lang-name '
+        f'{{ fill: var(--stats-text, {stats_text}); }}'
+        f'#statsCards .icon {{ fill: {stats_left_accent}; }}'
+        f'#statsCards .rank-circle, #statsCards .rank-circle-rim {{ stroke: {stats_left_accent}; }}'
         f'</style>'
     )
 parts.append(

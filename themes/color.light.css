@@ -60,5 +60,6 @@
   --stats-card-gradient-outer: #bf663b;
   --stats-card-border: #e6c8b5;
   --stats-card-text: #181412;
-  --stats-card-accent: #3d302a;
+  --stats-card-left-text: #55443a;
+  --stats-card-left-accent: #785b49;
 }

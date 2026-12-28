@@ -678,9 +678,9 @@
 <g opacity="0"><animate attributeName="opacity" begin="0.70s" dur="0.42s" values="0;1" fill="freeze"/>
 <g id="statsCards" clip-path="url(#statsClip)">
 <defs>
-<linearGradient id="statsLeftGradient" gradientTransform="rotate(30)" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#bf663b"/><stop offset="100%" stop-color="#f8f0eb"/></linearGradient>
+<linearGradient id="statsLeftGradient" gradientTransform="translate(437.0 0) scale(-1.4566666666666668 1.0) rotate(30)" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f8f0eb"/><stop offset="100%" stop-color="#bf663b"/></linearGradient>
 <linearGradient id="statsRightGradient" gradientTransform="rotate(30)" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f8f0eb"/><stop offset="100%" stop-color="#bf663b"/></linearGradient>
-</defs><style>#statsCards > svg:first-of-type [data-testid="card-bg"] { fill: url(#statsLeftGradient); }#statsCards > svg:last-of-type [data-testid="card-bg"] { fill: url(#statsRightGradient); }#statsCards [data-testid="card-bg"] { stroke: #e6c8b5; }#statsCards .header, #statsCards .stat, #statsCards .rank-text, #statsCards .lang-name { fill: #181412; }#statsCards .icon { fill: #3d302a; }#statsCards .rank-circle, #statsCards .rank-circle-rim { stroke: #3d302a; }</style>
+</defs><style>#statsCards > svg:first-of-type [data-testid="card-bg"] { fill: url(#statsLeftGradient); }#statsCards > svg:last-of-type [data-testid="card-bg"] { fill: url(#statsRightGradient); }#statsCards [data-testid="card-bg"] { stroke: #e6c8b5; }#statsCards > svg:first-of-type { --stats-text: #55443a; }#statsCards .header, #statsCards .stat, #statsCards .rank-text, #statsCards .lang-name { fill: var(--stats-text, #181412); }#statsCards .icon { fill: #785b49; }#statsCards .rank-circle, #statsCards .rank-circle-rim { stroke: #785b49; }</style>
 <svg x="967.36" y="682.2746268656716" width="236.37134328358206" height="75.72537313432835" viewBox="0 0 437.0 140.0" preserveAspectRatio="xMidYMid meet">
         <title id="titleId">Aaron Liao's GitHub Stats, Rank: A-</title>
         <desc id="descId">Total Stars Earned: 33, Total Commits  (last year) : 2813, Total Issues: 164, Contributed to (last year): 15</desc>
@@ -1084,7 +1084,7 @@
 </g>
 </g>
 <rect x="0" y="786" width="1400" height="74" rx="0" fill="#d7dde6" opacity="0.95"/>
-<text x="28" y="831" font-size="18" fill="#5b6473" font-family="Inter, Arial, sans-serif">@FLwolfy · 2026-12-28 15:45 UTC+8</text>
+<text x="28" y="831" font-size="18" fill="#5b6473" font-family="Inter, Arial, sans-serif">@FLwolfy · 2026-12-28 15:47 UTC+8</text>
 <text x="700.0" y="831" font-size="18" fill="#5b6473" font-family="Inter, Arial, sans-serif" text-anchor="middle">hsuankailiao@gmail.com</text>
 <text x="1372" y="831" font-size="18" fill="#5b6473" font-family="Inter, Arial, sans-serif" text-anchor="end">Profile Views · 5</text>
 <g opacity="0" transform="translate(0,14)"><animate attributeName="opacity" begin="1.18s" dur="0.46s" values="0;1" fill="freeze"/><animateTransform attributeName="transform" type="translate" begin="1.18s" dur="0.46s" values="0 14;0 0" fill="freeze"/>

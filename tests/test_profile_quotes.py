@@ -2,8 +2,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
+import os
+import subprocess
 
-from profile_quotes import HISTORY_SEPARATOR, archive_quotes, load_quotes, parse_quotes
+from profile_quotes import HISTORY_SEPARATOR, archive_quotes, load_quotes, parse_quotes, quote_commit_time
 
 
 class QuoteTest(TestCase):
@@ -22,7 +25,7 @@ class QuoteTest(TestCase):
         self.assertEqual(parse_quotes(source), ["First line second line. #hashtag\n——— Author", "Second quote."])
 
     def test_archive_deduplicates_format_only_changes_and_dates_new_content(self):
-        old = "##### [12/27/26] LATEST QUOTES UPDATE TIME #####\n\n## QUOTE 1\nOld quote.\n--- Author\n"
+        old = "##### [12/28/26] LATEST QUOTES UPDATE TIME #####\n\n## QUOTE 1\nOld quote.\n--- Author\n"
         self.history.write_text(old, encoding="utf-8")
         self.source.write_text('[QUOTE 1]\n"Old quote."\n--- Author\n', encoding="utf-8")
         self.assertFalse(archive_quotes(self.source, self.history, self.timestamp))
@@ -43,6 +46,38 @@ class QuoteTest(TestCase):
         self.assertEqual(older.strip(), old.strip())
         self.assertFalse(archive_quotes(self.source, self.history, self.timestamp))
         self.assertEqual(self.source.read_text(encoding="utf-8"), updated)
+
+    def test_only_latest_date_changes_if_quote_content_is_unchanged(self):
+        latest = "##### [12/27/26] LATEST QUOTES UPDATE TIME #####\n\n## QUOTE 1\nSame quote.\n"
+        older = "\n##### [12/26/26] LATEST QUOTES UPDATE TIME #####\n\n## QUOTE 1\nOlder quote.\n"
+        history = latest + HISTORY_SEPARATOR + older
+        self.history.write_text(history, encoding="utf-8")
+        self.source.write_text("[QUOTE 1]\nSame quote.\n", encoding="utf-8")
+        self.assertTrue(archive_quotes(self.source, self.history, self.timestamp))
+        self.assertEqual(self.history.read_text(encoding="utf-8"), history.replace("[12/27/26]", "[12/28/26]", 1))
+        self.assertFalse(archive_quotes(self.source, self.history, self.timestamp))
+
+    def test_commit_time_uses_quotes_commit_not_head_or_author_time(self):
+        command = ["git", "-C", str(self.source.parent), "-c", "user.name=Quote Test",
+                   "-c", "user.email=quote-test@example.com", "-c", "commit.gpgsign=false"]
+        subprocess.run([*command, "init", "-q"], check=True)
+        self.source.write_text("[QUOTE 1]\nQuote.\n", encoding="utf-8")
+        subprocess.run([*command, "add", "--", self.source.name], check=True)
+        env = dict(os.environ, GIT_AUTHOR_DATE="2026-12-26T08:00:00+00:00",
+                   GIT_COMMITTER_DATE=self.timestamp.isoformat())
+        subprocess.run([*command, "commit", "-qm", "Change quotes"], check=True, env=env)
+        env["GIT_COMMITTER_DATE"] = "2026-12-29T00:00:00+00:00"
+        subprocess.run([*command, "commit", "-qm", "Unrelated commit", "--allow-empty"], check=True, env=env)
+        self.assertEqual(quote_commit_time(self.source).strftime("%m/%d/%y %z"), "12/28/26 +0800")
+
+    def test_commit_time_falls_back_without_git_history(self):
+        fallback = quote_commit_time(self.source, self.timestamp)
+        self.assertEqual(fallback.strftime("%m/%d/%y %z"), "12/28/26 +0800")
+
+    def test_commit_time_accepts_utc_z_suffix(self):
+        result = subprocess.CompletedProcess([], 0, stdout="2026-12-27T19:00:00Z\n")
+        with patch("profile_quotes.subprocess.run", return_value=result):
+            self.assertEqual(quote_commit_time(self.source).strftime("%m/%d/%y %z"), "12/28/26 +0800")
 
     def test_empty_quotes_do_not_create_history(self):
         self.source.write_text("# A comment\n[QUOTE 1]\n---\n", encoding="utf-8")
