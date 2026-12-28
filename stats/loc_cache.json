@@ -1,4 +1,11 @@
 {
+  "FLwolfy/Blog.ShokaX": {
+    "default_branch": "main",
+    "total_commits": 274,
+    "my_commits": 274,
+    "loc_added": 74135,
+    "loc_deleted": 29972
+  },
   "FLwolfy/BindGen-CS": {
     "default_branch": "main",
     "total_commits": 147,
@@ -8,10 +15,10 @@
   },
   "FLwolfy/FLwolfy": {
     "default_branch": "main",
-    "total_commits": 429,
-    "my_commits": 122,
-    "loc_added": 10640,
-    "loc_deleted": 5705
+    "total_commits": 431,
+    "my_commits": 123,
+    "loc_added": 11620,
+    "loc_deleted": 6801
   },
   "FLwolfy/FLwolfy.github.io": {
     "default_branch": "main",
@@ -33,13 +40,6 @@
     "my_commits": 20,
     "loc_added": 3467,
     "loc_deleted": 552
-  },
-  "FLwolfy/Blog-Pages": {
-    "default_branch": "main",
-    "total_commits": 180,
-    "my_commits": 180,
-    "loc_added": 237937,
-    "loc_deleted": 144698
   },
   "FLwolfy/Flappy-Bird-Plus": {
     "default_branch": "main",
