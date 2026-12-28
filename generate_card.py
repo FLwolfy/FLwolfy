@@ -1529,7 +1529,7 @@ parts.append(
 )
 parts.append(
     f'<g id="dailyQuoteBody" data-x="{quotes_body_x}" data-y="{quote_title_baseline + 12}" '
-    f'data-width="{quotes_body_w}" data-height="{quotes_y + quotes_h - quotes_pad_y - quote_title_baseline - 12}" '
+    f'data-width="{quotes_body_w}" data-height="{left_y - quotes_pad_y - quote_title_baseline - 12}" '
     f'fill="{QUOTES_TEXT}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">'
 )
 parts.extend(quote_groups)
