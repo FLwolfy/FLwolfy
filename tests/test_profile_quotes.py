@@ -28,11 +28,18 @@ class QuoteTest(TestCase):
         self.assertFalse(archive_quotes(self.source, self.history, self.timestamp))
         self.assertEqual(self.history.read_text(encoding="utf-8"), old)
 
-        updated = '[QUOTE 1]\n"New quote."\n--- Author\n'
+        updated = '# Instructions\n\n[QUOTE 1]\n"New quote."\n# A comment\n--- Author\n'
         self.source.write_text(updated, encoding="utf-8")
         self.assertTrue(archive_quotes(self.source, self.history, self.timestamp))
         latest, older = self.history.read_text(encoding="utf-8").split(HISTORY_SEPARATOR, 1)
-        self.assertEqual(latest.strip(), f"Archived: 12/28/26\n\n{updated.strip()}")
+        self.assertEqual(
+            latest.strip(),
+            '################################################\n'
+            '##### [12/28/26] LATEST QUOTES UPDATE TIME #####\n'
+            '################################################\n\n'
+            '## QUOTE 1\n"New quote."\n--- Author\n'
+            '################################################',
+        )
         self.assertEqual(older.strip(), old.strip())
         self.assertFalse(archive_quotes(self.source, self.history, self.timestamp))
         self.assertEqual(self.source.read_text(encoding="utf-8"), updated)

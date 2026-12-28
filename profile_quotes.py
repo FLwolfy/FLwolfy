@@ -3,8 +3,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 import re
 
-QUOTE_HEADER = re.compile(r"(?:\[QUOTE \d+\]|## QUOTE \d+)", re.IGNORECASE)
+QUOTE_HEADER = re.compile(r"(?:\[QUOTE (\d+)\]|## QUOTE (\d+))", re.IGNORECASE)
 COMMENT = re.compile(r"^#+(?:\s|$)")
+HISTORY_BORDER = "#" * 48
 HISTORY_SEPARATOR = "\n------------------------------------------------\n"
 TAIPEI = ZoneInfo("Asia/Taipei")
 
@@ -42,6 +43,20 @@ def load_quotes(path: Path) -> list[str]:
     return parse_quotes(path.read_text(encoding="utf-8")) or ["No quotes found."]
 
 
+def format_history_entry(source: str, archived_at: datetime) -> str:
+    lines = []
+    for line in source.splitlines():
+        header = QUOTE_HEADER.fullmatch(line.strip())
+        if header:
+            lines.append(f"## QUOTE {header[1] or header[2]}")
+        elif lines and not COMMENT.match(line.strip()):
+            lines.append(line)
+
+    body = "\n".join(lines).strip()
+    date = archived_at.astimezone(TAIPEI).strftime("%m/%d/%y")
+    return f"{HISTORY_BORDER}\n##### [{date}] LATEST QUOTES UPDATE TIME #####\n{HISTORY_BORDER}\n\n{body}\n{HISTORY_BORDER}"
+
+
 def archive_quotes(quotes_path: Path, history_path: Path, archived_at: datetime) -> bool:
     source = quotes_path.read_text(encoding="utf-8").strip()
     quotes = parse_quotes(source)
@@ -53,7 +68,7 @@ def archive_quotes(quotes_path: Path, history_path: Path, archived_at: datetime)
     if quotes == parse_quotes(latest):
         return False
 
-    snapshot = f"Archived: {archived_at.astimezone(TAIPEI):%m/%d/%y}\n\n{source}"
+    snapshot = format_history_entry(source, archived_at)
     if history:
         snapshot += f"\n{HISTORY_SEPARATOR}\n{history}"
     history_path.write_text(snapshot + "\n", encoding="utf-8")
