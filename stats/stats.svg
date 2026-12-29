@@ -8,8 +8,8 @@
         role="img"
         aria-labelledby="descId"
       >
-        <title id="titleId">Aaron Liao's GitHub Stats, Rank: A-</title>
-        <desc id="descId">Total Stars Earned: 33, Total Commits  (last year) : 2827, Total Issues: 164, Contributed to (last year): 15</desc>
+        <title id="titleId">Aaron Liao's GitHub Stats, Rank: A</title>
+        <desc id="descId">Total Stars Earned: 35, Total Commits  (last year) : 2828, Total Issues: 164, Contributed to (last year): 15</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 63.064707674195176;
+        stroke-dashoffset: 61.87719482845951;
       }
     }
   
@@ -139,7 +139,7 @@
         <g class="rank-text">
           
         <text x="-5" y="3" alignment-baseline="central" dominant-baseline="central" text-anchor="middle" data-testid="level-rank-icon">
-          A-
+          A
         </text>
       
         </g>
@@ -158,7 +158,7 @@
         x="219.01"
         y="12.5"
         data-testid="stars"
-      >33</text>
+      >35</text>
     </g>
   </g><g transform="translate(0, 25)">
     <g class="stagger" style="animation-delay: 600ms" transform="translate(25, 0)">

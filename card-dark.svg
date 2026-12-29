@@ -582,15 +582,15 @@
 <text x="54.0" y="616.3999999999996" font-size="16" fill="#d6dbe37a" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">. </text>
 <text x="73.52" y="616.3999999999996" font-size="16" fill="#f3a45f" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">Commits: </text>
 <g fill="#d6dbe37a" fill-opacity="1.0" aria-hidden="true"><circle cx="166.240" cy="615.360" r="1.040"/><circle cx="176.000" cy="615.360" r="1.040"/><circle cx="185.760" cy="615.360" r="1.040"/><circle cx="195.520" cy="615.360" r="1.040"/><circle cx="205.280" cy="615.360" r="1.040"/><circle cx="215.040" cy="615.360" r="1.040"/><circle cx="224.800" cy="615.360" r="1.040"/><circle cx="234.560" cy="615.360" r="1.040"/><circle cx="244.320" cy="615.360" r="1.040"/><circle cx="254.080" cy="615.360" r="1.040"/><circle cx="263.840" cy="615.360" r="1.040"/><circle cx="273.600" cy="615.360" r="1.040"/><circle cx="283.360" cy="615.360" r="1.040"/><circle cx="293.120" cy="615.360" r="1.040"/><circle cx="302.880" cy="615.360" r="1.040"/><circle cx="312.640" cy="615.360" r="1.040"/></g>
-<text x="327.28" y="616.3999999999996" font-size="16" fill="#6fa8ff" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">1,084</text>
+<text x="327.28" y="616.3999999999996" font-size="16" fill="#6fa8ff" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">1,085</text>
 <text x="54.0" y="638.7999999999996" font-size="16" fill="#d6dbe37a" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">. </text>
 <text x="73.52" y="638.7999999999996" font-size="16" fill="#f3a45f" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">Stars Earned: </text>
 <g fill="#d6dbe37a" fill-opacity="1.0" aria-hidden="true"><circle cx="215.040" cy="637.760" r="1.040"/><circle cx="224.800" cy="637.760" r="1.040"/><circle cx="234.560" cy="637.760" r="1.040"/><circle cx="244.320" cy="637.760" r="1.040"/><circle cx="254.080" cy="637.760" r="1.040"/><circle cx="263.840" cy="637.760" r="1.040"/><circle cx="273.600" cy="637.760" r="1.040"/><circle cx="283.360" cy="637.760" r="1.040"/><circle cx="293.120" cy="637.760" r="1.040"/><circle cx="302.880" cy="637.760" r="1.040"/><circle cx="312.640" cy="637.760" r="1.040"/></g>
-<text x="327.28" y="638.7999999999996" font-size="16" fill="#6fa8ff" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">32</text>
+<text x="327.28" y="638.7999999999996" font-size="16" fill="#6fa8ff" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">34</text>
 <text x="54.0" y="661.1999999999996" font-size="16" fill="#d6dbe37a" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">. </text>
 <text x="73.52" y="661.1999999999996" font-size="16" fill="#f3a45f" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">Lines of Code: </text>
 <g fill="#d6dbe37a" fill-opacity="1.0" aria-hidden="true"><circle cx="224.800" cy="660.160" r="1.040"/><circle cx="234.560" cy="660.160" r="1.040"/><circle cx="244.320" cy="660.160" r="1.040"/><circle cx="254.080" cy="660.160" r="1.040"/><circle cx="263.840" cy="660.160" r="1.040"/><circle cx="273.600" cy="660.160" r="1.040"/><circle cx="283.360" cy="660.160" r="1.040"/><circle cx="293.120" cy="660.160" r="1.040"/><circle cx="302.880" cy="660.160" r="1.040"/><circle cx="312.640" cy="660.160" r="1.040"/></g>
-<text x="327.28" y="661.1999999999996" font-size="16" fill="#6fa8ff" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">1,655,212+ / 653,198-</text>
+<text x="327.28" y="661.1999999999996" font-size="16" fill="#6fa8ff" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">1,655,430+ / 653,249-</text>
 </g>
 <rect x="36" y="730" width="903.36" height="28" rx="7" fill="#0b1016" stroke="#34404b" stroke-width="1"/>
 <text x="52" y="749" font-size="13" fill="#9fd8ff" font-family="IBM Plex Mono, SFMono-Regular, Menlo, Consolas, monospace">●</text>
@@ -682,8 +682,8 @@
 <g opacity="0"><animate attributeName="opacity" begin="0.70s" dur="0.42s" values="0;1" fill="freeze"/>
 <g id="statsCards" clip-path="url(#statsClip)">
 <svg x="967.36" y="682.2746268656716" width="236.37134328358206" height="75.72537313432835" viewBox="0 0 437.0 140.0" preserveAspectRatio="xMidYMid meet">
-        <title id="titleId">Aaron Liao's GitHub Stats, Rank: A-</title>
-        <desc id="descId">Total Stars Earned: 33, Total Commits  (last year) : 2827, Total Issues: 164, Contributed to (last year): 15</desc>
+        <title id="titleId">Aaron Liao's GitHub Stats, Rank: A</title>
+        <desc id="descId">Total Stars Earned: 35, Total Commits  (last year) : 2828, Total Issues: 164, Contributed to (last year): 15</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -743,7 +743,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 63.064707674195176;
+        stroke-dashoffset: 61.87719482845951;
       }
     }
   
@@ -809,7 +809,7 @@
         <g class="rank-text">
           
         <text x="-5" y="3" alignment-baseline="central" dominant-baseline="central" text-anchor="middle" data-testid="level-rank-icon">
-          A-
+          A
         </text>
       
         </g>
@@ -828,7 +828,7 @@
         x="219.01"
         y="12.5"
         data-testid="stars"
-      >33</text>
+      >35</text>
     </g>
   </g><g transform="translate(0, 25)">
     <g class="stagger" style="animation-delay: 1300ms" transform="translate(25, 0)">
@@ -1009,7 +1009,7 @@
           data-testid="lang-progress"
           x="0"
           y="0"
-          width="195.9"
+          width="195.63"
           height="8"
           fill="#7355dd"
         />
@@ -1017,9 +1017,9 @@
         <rect
           mask="url(#rect-mask)"
           data-testid="lang-progress"
-          x="195.9"
+          x="195.63"
           y="0"
-          width="24.94"
+          width="25.14"
           height="8"
           fill="#3572A5"
         />
@@ -1027,9 +1027,9 @@
         <rect
           mask="url(#rect-mask)"
           data-testid="lang-progress"
-          x="220.84"
+          x="220.76999999999998"
           y="0"
-          width="16.61"
+          width="16.7"
           height="8"
           fill="#f1e05a"
         />
@@ -1037,9 +1037,9 @@
         <rect
           mask="url(#rect-mask)"
           data-testid="lang-progress"
-          x="237.45"
+          x="237.46999999999997"
           y="0"
-          width="12.55"
+          width="12.53"
           height="8"
           fill="#b07219"
         />
@@ -1050,28 +1050,28 @@
     <g class="stagger" style="animation-delay: 1150ms">
       <circle cx="5" cy="6" r="5" fill="#7355dd" />
       <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-        C# 78.36%
+        C# 78.25%
       </text>
     </g>
   </g><g transform="translate(0, 25)">
     <g class="stagger" style="animation-delay: 1300ms">
       <circle cx="5" cy="6" r="5" fill="#3572A5" />
       <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-        Python 9.98%
+        Python 10.06%
       </text>
     </g>
   </g></g><g transform="translate(150, 0)"><g transform="translate(0, 0)">
     <g class="stagger" style="animation-delay: 1150ms">
       <circle cx="5" cy="6" r="5" fill="#f1e05a" />
       <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-        JavaScript 6.64%
+        JavaScript 6.68%
       </text>
     </g>
   </g><g transform="translate(0, 25)">
     <g class="stagger" style="animation-delay: 1300ms">
       <circle cx="5" cy="6" r="5" fill="#b07219" />
       <text data-testid="lang-name" x="15" y="10" class='lang-name'>
-        Java 5.02%
+        Java 5.01%
       </text>
     </g>
   </g></g>
@@ -1084,7 +1084,7 @@
 </g>
 </g>
 <rect x="0" y="786" width="1400" height="74" rx="0" fill="#11161d" opacity="0.95"/>
-<text x="28" y="831" font-size="18" fill="#8b949e" font-family="Inter, Arial, sans-serif">@FLwolfy · 2026-12-28</text>
+<text x="28" y="831" font-size="18" fill="#8b949e" font-family="Inter, Arial, sans-serif">@FLwolfy · 2026-12-29</text>
 <text x="700.0" y="831" font-size="18" fill="#8b949e" font-family="Inter, Arial, sans-serif" text-anchor="middle">hsuankailiao@gmail.com</text>
 <text x="1372" y="831" font-size="18" fill="#8b949e" font-family="Inter, Arial, sans-serif" text-anchor="end">Profile Views · 5</text>
 <g opacity="0" transform="translate(0,14)"><animate attributeName="opacity" begin="1.18s" dur="0.46s" values="0;1" fill="freeze"/><animateTransform attributeName="transform" type="translate" begin="1.18s" dur="0.46s" values="0 14;0 0" fill="freeze"/>
