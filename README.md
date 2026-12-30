@@ -11,5 +11,5 @@
       <source media="(prefers-color-scheme: dark)" srcset="./homepage-dark.svg">
       <img alt="Visit My Homepage" src="./homepage-light.svg" width="232">
     </picture>
-  </a>
+  </a><img src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2FFLwolfy" width="1" height="1" alt="">
 </p>
