@@ -586,7 +586,7 @@
 <text x="54.0" y="638.7999999999996" font-size="16" fill="#8a94a680" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">. </text>
 <text x="73.52" y="638.7999999999996" font-size="16" fill="#e7a66f" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">Stars Earned: </text>
 <g fill="#8a94a680" fill-opacity="1.0" aria-hidden="true"><circle cx="215.040" cy="637.760" r="1.040"/><circle cx="224.800" cy="637.760" r="1.040"/><circle cx="234.560" cy="637.760" r="1.040"/><circle cx="244.320" cy="637.760" r="1.040"/><circle cx="254.080" cy="637.760" r="1.040"/><circle cx="263.840" cy="637.760" r="1.040"/><circle cx="273.600" cy="637.760" r="1.040"/><circle cx="283.360" cy="637.760" r="1.040"/><circle cx="293.120" cy="637.760" r="1.040"/><circle cx="302.880" cy="637.760" r="1.040"/><circle cx="312.640" cy="637.760" r="1.040"/></g>
-<text x="327.28" y="638.7999999999996" font-size="16" fill="#ff5f56" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">44</text>
+<text x="327.28" y="638.7999999999996" font-size="16" fill="#ff5f56" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">52</text>
 <text x="54.0" y="661.1999999999996" font-size="16" fill="#8a94a680" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">. </text>
 <text x="73.52" y="661.1999999999996" font-size="16" fill="#e7a66f" fill-opacity="1.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">Lines of Code: </text>
 <g fill="#8a94a680" fill-opacity="1.0" aria-hidden="true"><circle cx="224.800" cy="660.160" r="1.040"/><circle cx="234.560" cy="660.160" r="1.040"/><circle cx="244.320" cy="660.160" r="1.040"/><circle cx="254.080" cy="660.160" r="1.040"/><circle cx="263.840" cy="660.160" r="1.040"/><circle cx="273.600" cy="660.160" r="1.040"/><circle cx="283.360" cy="660.160" r="1.040"/><circle cx="293.120" cy="660.160" r="1.040"/><circle cx="302.880" cy="660.160" r="1.040"/><circle cx="312.640" cy="660.160" r="1.040"/></g>
@@ -687,7 +687,7 @@
 </defs><style>#statsCards > svg:first-of-type [data-testid="card-bg"] { fill: url(#statsLeftGradient); }#statsCards > svg:last-of-type [data-testid="card-bg"] { fill: url(#statsRightGradient); }#statsCards [data-testid="card-bg"] { stroke: #e6c8b5; }#statsCards > svg:first-of-type { --stats-text: #55443a; }#statsCards .header, #statsCards .stat, #statsCards .rank-text, #statsCards .lang-name { fill: var(--stats-text, #181412); }#statsCards .icon { fill: #785b49; }#statsCards .rank-circle, #statsCards .rank-circle-rim { stroke: #785b49; }</style>
 <svg x="967.36" y="682.2746268656716" width="236.37134328358206" height="75.72537313432835" viewBox="0 0 437.0 140.0" preserveAspectRatio="xMidYMid meet">
         <title id="titleId">Aaron Liao's GitHub Stats, Rank: A</title>
-        <desc id="descId">Total Stars Earned: 45, Total Commits  (last year) : 2876, Total Issues: 164, Contributed to (last year): 15</desc>
+        <desc id="descId">Total Stars Earned: 53, Total Commits  (last year) : 2909, Total Issues: 164, Contributed to (last year): 15</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -747,7 +747,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 56.68778555372428;
+        stroke-dashoffset: 53.26186212686254;
       }
     }
   
@@ -832,7 +832,7 @@
         x="219.01"
         y="12.5"
         data-testid="stars"
-      >45</text>
+      >53</text>
     </g>
   </g><g transform="translate(0, 25)">
     <g class="stagger" style="animation-delay: 1300ms" transform="translate(25, 0)">
@@ -1088,9 +1088,9 @@
 </g>
 </g>
 <rect x="0" y="786" width="1400" height="74" rx="0" fill="#d7dde6" opacity="0.95"/>
-<text x="28" y="831" font-size="18" fill="#5b6473" font-family="Inter, Arial, sans-serif">@FLwolfy · 2026-12-31</text>
+<text x="28" y="831" font-size="18" fill="#5b6473" font-family="Inter, Arial, sans-serif">@FLwolfy · 2027-01-01</text>
 <text x="700.0" y="831" font-size="18" fill="#5b6473" font-family="Inter, Arial, sans-serif" text-anchor="middle">hsuankailiao@gmail.com</text>
-<text x="1372" y="831" font-size="18" fill="#5b6473" font-family="Inter, Arial, sans-serif" text-anchor="end">Profile Views · 12</text>
+<text x="1372" y="831" font-size="18" fill="#5b6473" font-family="Inter, Arial, sans-serif" text-anchor="end">Profile Views · 17</text>
 <g opacity="0" transform="translate(0,14)"><animate attributeName="opacity" begin="1.18s" dur="0.46s" values="0;1" fill="freeze"/><animateTransform attributeName="transform" type="translate" begin="1.18s" dur="0.46s" values="0 14;0 0" fill="freeze"/>
 <rect x="644.36" y="578.0" width="300.0" height="200.0" rx="8" fill="#f7f9fc" stroke="#d3dce9" stroke-width="1.4" opacity="0.98"/>
 <rect x="644.36" y="578.0" width="300.0" height="30.0" rx="8" fill="#faeee8"/>
